@@ -4,11 +4,9 @@ RSpec.describe BridgeApi::Authorization do
   describe ".generate_token", public_resource: true do
     subject(:authorization) do
       VCR.use_cassette("request_access_token") do
-        described_class.generate_token(**user_credentials)
+        described_class.generate_token(user_uuid: "test-user-uuid")
       end
     end
-
-    let(:user_credentials) { { email: "john.doe@email.com", password: "password123" } }
 
     it "returns the API result as a new instance of the current class" do
       expect(authorization).to be_a(described_class)
