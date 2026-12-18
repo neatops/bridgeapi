@@ -79,12 +79,12 @@ module BridgeApi
 
       def request(method, path, params = {})
         make_http_request do
-          if !method.in?(%i(get delete))
-            HTTP_VERBS_MAP[method].new(path, headers).tap do |request|
-              request.body = params.to_json 
-            end
-          else
+          if %i[get delete].include?(method)
             HTTP_VERBS_MAP[method].new(encode_path(path, params), headers)
+          else
+            HTTP_VERBS_MAP[method].new(path, headers).tap do |request|
+              request.body = params.to_json
+            end
           end
         end
       end

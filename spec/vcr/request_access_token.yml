@@ -2,15 +2,15 @@
 http_interactions:
 - request:
     method: post
-    uri: https://api.bridgeapi.io/v3/aggregation/authorization/token?email=john.doe@email.com&password=password123
+    uri: https://api.bridgeapi.io/v3/aggregation/authorization/token
     body:
-      encoding: US-ASCII
-      string: email=john.doe%40email.com&password=password123
+      encoding: UTF-8
+      string: '{"user_uuid":"test-user-uuid"}'
     headers:
       Bridge-Version:
       - '2025-01-15'
       Content-Type:
-      - application/x-www-form-urlencoded
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
