@@ -108,7 +108,7 @@ BridgeApi::User.create(email: "john.doe@email.com", password: "password123!")
 Then you can generate an `access_token` for this user by using the `Authorization` class:
 
 ```ruby
-BridgeApi::Authorization.generate_token(email: "john.doe@email.com", password: "password123!")
+BridgeApi::Authorization.generate_token(user_uuid: "f974389d-1442-48bb-bb5e-ac62d1a96984")
 => #<BridgeApi::Authorization:0x00007fbb07967f48 @access_token="58b0195d943f9a3e8433cda7dea48a70339eafc6-5fe7c375-873b-4b0d-bcff-4541c1e19488", @expires_at=2020-12-29 21:35:28.97 UTC>
 ```
 

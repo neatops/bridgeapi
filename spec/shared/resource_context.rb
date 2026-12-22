@@ -32,12 +32,7 @@ end
 RSpec.shared_context "when resource is private", shared_context: :metadata do
   let(:authorization) do
     VCR.use_cassette("request_access_token") do
-      BridgeApi::Authorization.generate_token(
-        **{
-          email: "john.doe@email.com",
-          password: "password123"
-        }
-      )
+      BridgeApi::Authorization.generate_token(user_uuid: "test-user-uuid")
     end
   end
   let(:access_token) { authorization.access_token }
@@ -47,7 +42,9 @@ RSpec.shared_context "when resource is private", shared_context: :metadata do
     let(:request_params) { defined?(params) ? params : {} }
 
     before do
-      allow(described_class).to receive(:api_client).and_return(api_client)
+      # The token comes from a real client, read before every later one is replaced: a call builds its own.
+      access_token
+      allow(BridgeApi::API::Client).to receive(:new).and_return(api_client)
       allow(described_class).to receive(:convert_to_bridge_object)
     end
 
